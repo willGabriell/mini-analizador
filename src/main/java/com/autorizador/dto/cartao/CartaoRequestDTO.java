@@ -9,5 +9,6 @@ public record CartaoRequestDTO(
         String numeroCartao, 
         
         @NotBlank(message = "A senha é obrigatória")
+        @Size(min = 4, max = 4, message = "A senha deve ter 4 dígitos")
         String senha
 ) { }
