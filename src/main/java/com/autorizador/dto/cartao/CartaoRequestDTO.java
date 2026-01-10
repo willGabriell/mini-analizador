@@ -1,14 +1,15 @@
 package com.autorizador.dto.cartao;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record CartaoRequestDTO(
         @NotBlank(message = "O número do cartão é obrigatório")
-        @Size(min = 16, max = 16, message = "O número do cartão deve ter 16 dígitos")
+        @Pattern(regexp = "^\\d{16}$", message = "O número do cartão deve conter exatamente 16 dígitos numéricos")
         String numeroCartao, 
         
         @NotBlank(message = "A senha é obrigatória")
-        @Size(min = 4, max = 4, message = "A senha deve ter 4 dígitos")
+        @Pattern(regexp = "^\\d{4}$", message = "A senha deve conter exatamente 4 dígitos numéricos")
         String senha
 ) { }
