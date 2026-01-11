@@ -2,7 +2,9 @@ package com.autorizador.service;
 
 import com.autorizador.dto.cartao.CartaoRequestDTO;
 import com.autorizador.dto.cartao.CartaoResponseDTO;
+import com.autorizador.enums.ErroTransacao;
 import com.autorizador.exception.ObjectAlreadyExistsException;
+import com.autorizador.exception.TransacaoNaoAutorizadaException;
 import com.autorizador.model.Cartao;
 import com.autorizador.repository.CartaoRepository;
 import lombok.RequiredArgsConstructor;

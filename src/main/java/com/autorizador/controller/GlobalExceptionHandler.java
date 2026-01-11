@@ -2,6 +2,7 @@ package com.autorizador.controller;
 
 import com.autorizador.dto.cartao.CartaoResponseDTO;
 import com.autorizador.exception.ObjectAlreadyExistsException;
+import com.autorizador.exception.TransacaoNaoAutorizadaException;
 import org.hibernate.ObjectNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,5 +35,10 @@ public class GlobalExceptionHandler {
         });
         
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+    }
+    
+    @ExceptionHandler(TransacaoNaoAutorizadaException.class)
+    public ResponseEntity handleTransacaoNaoAutorizadaException(TransacaoNaoAutorizadaException ex) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(ex.getErro());
     }
 }

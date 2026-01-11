@@ -12,4 +12,6 @@ public interface CartaoRepository extends JpaRepository<Cartao, Integer> {
     
     @Query("SELECT c.saldo FROM Cartao c WHERE c.numero = :numeroCartao")
     Optional<BigDecimal> getSaldoByNumero(String numeroCartao);
+    
+    Optional<Cartao> findByNumero(String numeroCartao);
 }
