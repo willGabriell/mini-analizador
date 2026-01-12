@@ -43,7 +43,6 @@ public class TransacaoService {
                     return new TransacaoNaoAutorizadaException(ErroTransacao.CARTAO_INEXISTENTE);
                 });
         
-        log.info("Validação aprovada - Cartão validado");
         return cartao;
     }
 }

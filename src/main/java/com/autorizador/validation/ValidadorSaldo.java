@@ -27,7 +27,5 @@ public class ValidadorSaldo implements ValidadorTransacao {
                     log.warn("Transação negada - Saldo insuficiente para cartão: " + dto.numeroCartao());
                     return new TransacaoNaoAutorizadaException(ErroTransacao.SALDO_INSUFICIENTE);
                 });
-        
-        log.info("Validação aprovada - Saldo suficiente");
     }
 }

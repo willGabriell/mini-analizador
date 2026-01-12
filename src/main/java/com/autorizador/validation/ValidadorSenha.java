@@ -29,7 +29,5 @@ public class ValidadorSenha implements ValidadorTransacao {
                     log.warn("Transação negada - Senha inválida para cartão: " + dto.numeroCartao());
                     return new TransacaoNaoAutorizadaException(ErroTransacao.SENHA_INVALIDA);
                 });
-        
-        log.info("Validação aprovada - Senha correta");
     }
 }
