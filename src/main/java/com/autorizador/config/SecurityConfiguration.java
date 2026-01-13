@@ -30,7 +30,7 @@ public class SecurityConfiguration {
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails user = User.builder()
-            .username("user")
+            .username("username")
             .password(passwordEncoder().encode("password"))
             .roles("USER")
             .build();
