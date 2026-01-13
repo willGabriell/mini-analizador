@@ -95,7 +95,7 @@ class ConcorrenciaIntegrationTest {
         startLatch.countDown();
         
         boolean finished = endLatch.await(15, TimeUnit.SECONDS);
-        assertTrue(finished, "Threads não terminaram no tempo esperado");
+        assertTrue(finished, "Threads nÃ£o terminaram no tempo esperado");
         
         executor.shutdown();
         executor.awaitTermination(5, TimeUnit.SECONDS);
@@ -103,8 +103,8 @@ class ConcorrenciaIntegrationTest {
         System.out.println("Sucessos: " + sucessos.get());
         System.out.println("Falhas: " + falhas.get());
         
-        assertEquals(1, sucessos.get(), "Apenas 1 transação deve ter sucesso");
-        assertEquals(1, falhas.get(), "1 transação deve falhar");
+        assertEquals(1, sucessos.get(), "Apenas 1 transaÃ§Ã£o deve ter sucesso");
+        assertEquals(1, falhas.get(), "1 transaÃ§Ã£o deve falhar");
         
         BigDecimal saldoFinal = transactionTemplate.execute(status -> {
             Cartao cartao = cartaoRepository.findByNumero(NUMERO_CARTAO).orElseThrow();
