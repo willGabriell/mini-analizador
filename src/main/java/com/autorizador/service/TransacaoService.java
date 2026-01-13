@@ -37,7 +37,7 @@ public class TransacaoService {
     }
     
     private Cartao validarCartao(String numeroCartao) throws TransacaoNaoAutorizadaException {
-        Cartao cartao = repository.findByNumero(numeroCartao)
+        Cartao cartao = repository.findByNumeroWithLock(numeroCartao)
                 .orElseThrow(() -> {
                     log.warn("Transação negada - Cartão inexistente: " + numeroCartao);
                     return new TransacaoNaoAutorizadaException(ErroTransacao.CARTAO_INEXISTENTE);

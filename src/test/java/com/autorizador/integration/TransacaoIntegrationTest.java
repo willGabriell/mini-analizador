@@ -30,14 +30,18 @@ class TransacaoIntegrationTest {
     
     @Autowired
     private PasswordEncoder encoder;
+
+    private static final String NUMERO_CARTAO = "1234567890123456";
+    private static final String SENHA = "1234";
     
     @BeforeEach
     void setUp() {
         cartaoRepository.deleteAll();
+        cartaoRepository.flush();
         
         Cartao cartao = Cartao.builder()
-                .numero("1234567890123456")
-                .senha(encoder.encode("1234"))
+                .numero(NUMERO_CARTAO)
+                .senha(encoder.encode(SENHA))
                 .saldo(new BigDecimal("500.00"))
                 .build();
         
@@ -55,7 +59,7 @@ class TransacaoIntegrationTest {
             transacaoService.realizarTransacao(dto);
         }
         
-        Cartao atualizado = cartaoRepository.findByNumero("1234567890123456").get();
+        Cartao atualizado = cartaoRepository.findByNumeroWithLock("1234567890123456").get();
         assertEquals(new BigDecimal("0.00"), atualizado.getSaldo());
         
         TransacaoRequestDTO dto = new TransacaoRequestDTO(

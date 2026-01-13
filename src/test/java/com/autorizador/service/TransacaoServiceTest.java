@@ -19,8 +19,17 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class TransacaoServiceTest {
@@ -53,8 +62,8 @@ class TransacaoServiceTest {
                 .senha("encoded")
                 .saldo(new BigDecimal("100.00"))
                 .build();
-
-        when(repository.findByNumero(dto.numeroCartao())).thenReturn(Optional.of(cartao));
+        
+        when(repository.findByNumeroWithLock(dto.numeroCartao())).thenReturn(Optional.of(cartao));
 
         service.realizarTransacao(dto);
 
@@ -69,7 +78,6 @@ class TransacaoServiceTest {
     @Test
     void realizarTransacao_cartaoInexistente_lancaExcecao422() {
         TransacaoRequestDTO dto = new TransacaoRequestDTO("0000000000000000", "1234", new BigDecimal("10.00"));
-        when(repository.findByNumero(dto.numeroCartao())).thenReturn(Optional.empty());
 
         TransacaoNaoAutorizadaException ex = assertThrows(TransacaoNaoAutorizadaException.class, () -> service.realizarTransacao(dto));
         assertEquals(ErroTransacao.CARTAO_INEXISTENTE, ex.getErro());
@@ -89,7 +97,7 @@ class TransacaoServiceTest {
                 .saldo(new BigDecimal("100.00")) 
                 .build();
         
-        when(repository.findByNumero(dto.numeroCartao())).thenReturn(Optional.of(cartao));
+        when(repository.findByNumeroWithLock(dto.numeroCartao())).thenReturn(Optional.of(cartao));
         
         doNothing().when(validador1).validar(cartao, dto);
         
@@ -115,8 +123,8 @@ class TransacaoServiceTest {
                 .senha("encoded")
                 .saldo(new BigDecimal("100.00"))
                 .build();
-
-        when(repository.findByNumero(dto.numeroCartao())).thenReturn(Optional.of(cartao));
+        
+        when(repository.findByNumeroWithLock(dto.numeroCartao())).thenReturn(Optional.of(cartao));
         doThrow(new TransacaoNaoAutorizadaException(ErroTransacao.SENHA_INVALIDA))
                 .when(validador1).validar(cartao, dto);
 
